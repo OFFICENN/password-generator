@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パスワード生成ツール 作成手順書</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif; line-height: 1.8; color: #333; background: #f9fafb; padding: 2rem; }
+  .container { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  h1 { font-size: 1.8rem; color: #2563eb; border-bottom: 3px solid #2563eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.3rem; color: #1e40af; margin-top: 2rem; margin-bottom: 0.8rem; padding-left: 0.8rem; border-left: 4px solid #2563eb; }
+  h3 { font-size: 1.05rem; color: #374151; margin-top: 1.2rem; margin-bottom: 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.6rem 1rem; text-align: left; font-size: 0.9rem; }
+  th { background: #f3f4f6; font-weight: 600; }
+  code { background: #f3f4f6; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85rem; font-family: "Consolas", "Monaco", monospace; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.6; }
+  pre code { background: none; padding: 0; color: inherit; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+  .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>パスワード生成ツール 作成手順書</h1>
+
+<p>Cursor + Vite + React + TailwindCSS でパスワード生成Webアプリを作成し、GitHub + Vercel で公開するまでの手順です。</p>
+
+<hr>
+
+<h2>使用ツール</h2>
+<table>
+  <tr><th>ツール</th><th>用途</th></tr>
+  <tr><td>Cursor</td><td>コード作成・編集（AI搭載IDE）</td></tr>
+  <tr><td>Vite</td><td>開発サーバー・ビルドツール</td></tr>
+  <tr><td>React + TypeScript</td><td>UIフレームワーク</td></tr>
+  <tr><td>TailwindCSS v4</td><td>スタイリング</td></tr>
+  <tr><td>GitHub</td><td>ソースコード管理</td></tr>
+  <tr><td>Vercel</td><td>ホスティング・自動デプロイ</td></tr>
+</table>
+
+<h2>STEP 1：プロジェクト作成</h2>
+<pre><code>npm create vite@latest password-generator -- --template react-ts
+cd password-generator
+npm install
+npm install react react-dom
+npm install -D tailwindcss @tailwindcss/vite @types/react @types/react-dom @vitejs/plugin-react</code></pre>
+
+<h2>STEP 2：TailwindCSS 設定</h2>
+<h3>vite.config.ts</h3>
+<pre><code>import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});</code></pre>
+
+<h3>src/index.css の先頭</h3>
+<pre><code>@import "tailwindcss";</code></pre>
+
+<h2>STEP 3：ファイル構成</h2>
+<pre><code>password-generator/
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── vercel.json
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── index.css
+    ├── components/
+    │   ├── Header.tsx            ← ヘッダー
+    │   ├── DarkModeToggle.tsx    ← ダークモード切替
+    │   ├── PasswordDisplay.tsx   ← パスワード表示＆ボタン
+    │   ├── StrengthMeter.tsx     ← 強度メーター
+    │   ├── OptionPanel.tsx       ← オプション設定
+    │   ├── PasswordHistory.tsx   ← 生成履歴
+    │   ├── Toast.tsx             ← 通知トースト
+    │   └── NameSettingModal.tsx  ← 名前設定モーダル
+    └── hooks/
+        ├── usePasswordGenerator.ts ← 生成・強度判定ロジック
+        ├── useUserName.ts          ← ユーザー名管理
+        └── useDarkMode.ts          ← ダークモード管理</code></pre>
+
+<h2>STEP 4：動作確認</h2>
+<pre><code>npm run dev
+# → http://localhost:5173/ で確認</code></pre>
+
+<h2>STEP 5：GitHub &amp; Vercel デプロイ</h2>
+<pre><code>git init
+git add -A
+git commit -m "feat: パスワード生成ツール初期実装"
+gh repo create OFFICENN/password-generator --public --source=. --push</code></pre>
+<p>Vercelでインポート → Deploy で公開完了。</p>
+
+<hr>
+
+<h2>実装済み機能一覧</h2>
+<ul>
+  <li>ワンクリックでランダムパスワード生成</li>
+  <li>文字数スライダー（4〜64文字）</li>
+  <li>文字種選択（大文字 / 小文字 / 数字 / 記号）</li>
+  <li>紛らわしい文字の除外（I, l, 1, O, 0, o）</li>
+  <li>パスワード強度メーター（5段階）</li>
+  <li>生成履歴（最新10件、各コピー可能）</li>
+  <li>クリップボードコピー</li>
+  <li>ダークモード（システム設定追従 + 手動トグル）</li>
+  <li>ユーザー名カスタマイズ（環境変数/URL/モーダル）</li>
+  <li>レスポンシブ対応</li>
+</ul>
+
+<hr>
+
+<h2>補足：主要な技術ポイント</h2>
+<ul>
+  <li>パスワード生成に <code>crypto.getRandomValues()</code> を使用（暗号学的に安全な乱数）</li>
+  <li>TailwindCSS v4 は <code>@tailwindcss/vite</code> プラグインで統合</li>
+  <li>ダークモードは <code>class</code> ベース</li>
+  <li>環境変数は <code>VITE_</code> プレフィックスが必須</li>
+</ul>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パスワード生成ツール 操作説明書</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif; line-height: 1.8; color: #333; background: #f9fafb; padding: 2rem; }
+  .container { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 2.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  h1 { font-size: 1.8rem; color: #2563eb; border-bottom: 3px solid #2563eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.3rem; color: #1e40af; margin-top: 2rem; margin-bottom: 0.8rem; padding-left: 0.8rem; border-left: 4px solid #2563eb; }
+  h3 { font-size: 1.05rem; color: #374151; margin-top: 1.2rem; margin-bottom: 0.5rem; }
+  p { margin-bottom: 0.8rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 0.6rem 1rem; text-align: left; font-size: 0.9rem; }
+  th { background: #f3f4f6; font-weight: 600; }
+  code { background: #f3f4f6; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85rem; font-family: "Consolas", "Monaco", monospace; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; font-size: 0.85rem; line-height: 1.6; }
+  pre code { background: none; padding: 0; color: inherit; }
+  ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom: 0.3rem; }
+  hr { border: none; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
+  .strength-bar { display: inline-block; width: 60px; height: 12px; border-radius: 6px; vertical-align: middle; }
+  .toc { background: #f3f4f6; border-radius: 8px; padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; }
+  .toc a { color: #2563eb; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc ol { margin: 0.3rem 0 0 1.2rem; }
+  .toc li { margin-bottom: 0.2rem; }
+  .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>パスワード生成ツール 操作説明書</h1>
+
+<div class="toc">
+  <strong>目次</strong>
+  <ol>
+    <li><a href="#sec1">基本操作</a></li>
+    <li><a href="#sec2">オプション設定</a></li>
+    <li><a href="#sec3">パスワード強度メーター</a></li>
+    <li><a href="#sec4">生成履歴</a></li>
+    <li><a href="#sec5">ダークモード</a></li>
+    <li><a href="#sec6">名前のカスタマイズ</a></li>
+    <li><a href="#sec7">顧客への配布・販売方法</a></li>
+  </ol>
+</div>
+
+<hr>
+
+<h2 id="sec1">1. 基本操作</h2>
+
+<h3>パスワードを生成する</h3>
+<ol>
+  <li>「<strong>生成</strong>」ボタン（青）をクリック</li>
+  <li>画面上部にランダムなパスワードが表示されます</li>
+</ol>
+
+<h3>パスワードをコピーする</h3>
+<ol>
+  <li>「<strong>コピー</strong>」ボタン（緑）をクリック</li>
+  <li>クリップボードにコピーされます</li>
+  <li>「コピーしました」とトースト通知が表示されます</li>
+</ol>
+
+<hr>
+
+<h2 id="sec2">2. オプション設定</h2>
+
+<h3>文字数</h3>
+<p>スライダーを動かして <strong>4文字〜64文字</strong> の範囲で設定できます。現在の文字数は右上に大きく表示されます。</p>
+
+<h3>使用する文字</h3>
+<table>
+  <tr><th>オプション</th><th>内容</th><th>例</th></tr>
+  <tr><td>大文字</td><td>アルファベット大文字</td><td>A-Z</td></tr>
+  <tr><td>小文字</td><td>アルファベット小文字</td><td>a-z</td></tr>
+  <tr><td>数字</td><td>数字</td><td>0-9</td></tr>
+  <tr><td>記号</td><td>特殊文字</td><td>!@#$%</td></tr>
+</table>
+
+<div class="note">最低1種類は常に選択されます（すべて外すことはできません）</div>
+
+<h3>紛らわしい文字を除外</h3>
+<p>チェックを入れると、見分けにくい文字（<code>I</code> <code>l</code> <code>1</code> <code>O</code> <code>0</code> <code>o</code>）を除外します。手入力する可能性がある場合に便利です。</p>
+
+<hr>
+
+<h2 id="sec3">3. パスワード強度メーター</h2>
+
+<p>生成されたパスワードの強度を5段階で表示します：</p>
+
+<table>
+  <tr><th>レベル</th><th>色</th><th>目安</th></tr>
+  <tr><td>非常に弱い</td><td><span class="strength-bar" style="background:#ef4444;"></span></td><td>短い、1種類のみ</td></tr>
+  <tr><td>弱い</td><td><span class="strength-bar" style="background:#f97316;"></span></td><td>短め、2種類</td></tr>
+  <tr><td>普通</td><td><span class="strength-bar" style="background:#eab308;"></span></td><td>8文字以上、3種類</td></tr>
+  <tr><td>強い</td><td><span class="strength-bar" style="background:#22c55e;"></span></td><td>12文字以上、3〜4種類</td></tr>
+  <tr><td>非常に強い</td><td><span class="strength-bar" style="background:#16a34a;"></span></td><td>16文字以上、4種類</td></tr>
+</table>
+
+<hr>
+
+<h2 id="sec4">4. 生成履歴</h2>
+
+<ul>
+  <li>最新10件の生成したパスワードが表示されます</li>
+  <li>各パスワードにカーソルを合わせるとコピーボタンが表示されます</li>
+  <li>「クリア」で履歴を全削除できます</li>
+  <li>履歴はページを閉じるとリセットされます（保存されません）</li>
+</ul>
+
+<hr>
+
+<h2 id="sec5">5. ダークモード</h2>
+
+<p>画面右上の丸いボタンで切り替えできます。</p>
+<ul>
+  <li>🌙（月アイコン）→ ダークモードに切替</li>
+  <li>☀️（太陽アイコン）→ ライトモードに切替</li>
+</ul>
+<p>初回はシステム設定に追従し、手動切替後は設定が記憶されます。</p>
+
+<hr>
+
+<h2 id="sec6">6. 名前のカスタマイズ</h2>
+
+<p>「○○さんのパスワード生成ツール」と表示する機能です。</p>
+
+<h3>方法A：環境変数で固定する（配布用）★推奨</h3>
+<p>Vercelの環境変数 <code>VITE_OWNER_NAME</code> に名前を設定します。利用者は名前を変更できません。</p>
+
+<h3>方法B：URLパラメータで設定する</h3>
+<pre><code>https://あなたのURL.vercel.app/?name=田中太郎</code></pre>
+
+<h3>方法C：アプリ画面から設定する</h3>
+<p>画面最下部の「名前を設定する」リンクから設定モーダルを開けます。</p>
+
+<hr>
+
+<h2 id="sec7">7. 顧客への配布・販売方法</h2>
+
+<h3>新しい顧客を追加する手順（約3分）</h3>
+<ol>
+  <li><a href="https://vercel.com/new">https://vercel.com/new</a> → <code>password-generator</code> リポジトリをImport</li>
+  <li>プロジェクト名を変更（例: <code>password-generator-tanaka</code>）</li>
+  <li>環境変数を追加：<code>VITE_OWNER_NAME</code> = <code>田中太郎</code></li>
+  <li>「Deploy」→ 公開URLを顧客に共有</li>
+</ol>
+
+<h3>顧客に表示される画面</h3>
+<ul>
+  <li>タイトル：「田中太郎さんのパスワード生成ツール」（固定）</li>
+  <li>名前変更ボタン：非表示</li>
+  <li>フッター：「© OFFICENN」</li>
+  <li>全機能利用可能</li>
+</ul>
+
+<hr>
+
+<h2>URL一覧（管理用テンプレート）</h2>
+<table>
+  <tr><th>顧客名</th><th>プロジェクト名</th><th>URL</th><th>作成日</th></tr>
+  <tr><td>（テスト用）</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+</table>
+
+</div>
+</body>
+</html>
