@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パスワード生成ツール 操作説明書</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', 'Hiragino Sans', 'Meiryo', sans-serif; line-height: 1.8; color: #1a1a2e; background: #f8f9fa; padding: 0; }
+  .header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: #fff; padding: 48px 24px; text-align: center; }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header p { font-size: 15px; opacity: 0.9; }
+  .container { max-width: 800px; margin: 0 auto; padding: 32px 24px 64px; }
+  h2 { font-size: 22px; color: #f5576c; border-left: 4px solid #f5576c; padding-left: 12px; margin: 40px 0 16px; }
+  h3 { font-size: 17px; color: #333; margin: 24px 0 8px; }
+  p, li { font-size: 15px; margin-bottom: 8px; }
+  ul, ol { padding-left: 24px; margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+  th, td { border: 1px solid #dee2e6; padding: 10px 14px; text-align: left; }
+  th { background: #fef0f5; color: #444; font-weight: 600; }
+  tr:nth-child(even) td { background: #fefafc; }
+  .url-box { background: #fef0f5; border: 2px solid #f5576c; border-radius: 10px; padding: 20px; margin: 16px 0; text-align: center; }
+  .url-box a { color: #f5576c; font-size: 18px; font-weight: 700; word-break: break-all; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 16px 0; }
+  .feature-card { background: #fff; border: 1px solid #e8eaed; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .feature-card .icon { font-size: 32px; margin-bottom: 8px; }
+  .feature-card .title { font-weight: 700; font-size: 15px; color: #333; }
+  .feature-card .desc { font-size: 13px; color: #666; margin-top: 4px; }
+  .disclaimer { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 24px; margin: 24px 0; }
+  .disclaimer h3 { margin-top: 0; }
+  .disclaimer li { font-size: 14px; color: #555; }
+  .footer { text-align: center; padding: 32px; color: #999; font-size: 13px; border-top: 1px solid #eee; margin-top: 40px; }
+  @media (max-width: 600px) { .header h1 { font-size: 22px; } .container { padding: 20px 16px 48px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>パスワード生成ツール</h1>
+  <p>操作説明書</p>
+</div>
+
+<div class="container">
+
+  <h2>商品の特徴</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon">🔐</div>
+      <div class="title">ランダム生成</div>
+      <div class="desc">安全なランダムパスワードをワンクリックで生成</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚙️</div>
+      <div class="title">柔軟なカスタマイズ</div>
+      <div class="desc">文字数・使用文字種を自由に設定</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">💪</div>
+      <div class="title">強度メーター</div>
+      <div class="desc">パスワードの強さを5段階で表示</div>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📋</div>
+      <div class="title">生成履歴</div>
+      <div class="desc">直近10件の履歴から簡単にコピー</div>
+    </div>
+  </div>
+
+  <h2>アプリを開く</h2>
+  <div class="url-box">
+    <p style="margin-bottom: 8px; font-size: 14px; color: #555;">以下のURLをクリックしてアプリを開きます</p>
+    <a href="https://password-generator-kappa-orpin.vercel.app" target="_blank">https://password-generator-kappa-orpin.vercel.app</a>
+  </div>
+  <p>PC・スマートフォン・タブレットのブラウザからアクセスできます。インストール不要です。</p>
+
+  <h2>操作説明</h2>
+
+  <h3>パスワードを生成する</h3>
+  <ol>
+    <li>「<strong>生成</strong>」ボタン（青）をクリックします。</li>
+    <li>画面上部にランダムなパスワードが表示されます。</li>
+  </ol>
+
+  <h3>パスワードをコピーする</h3>
+  <ol>
+    <li>「<strong>コピー</strong>」ボタン（緑）をクリックします。</li>
+    <li>クリップボードにコピーされ、「コピーしました」と通知が表示されます。</li>
+  </ol>
+
+  <h3>オプション設定</h3>
+  <p><strong>文字数</strong>：スライダーを動かして4文字〜64文字の範囲で設定できます。</p>
+  <p><strong>使用する文字</strong>：以下の4種類から選択します。</p>
+  <table>
+    <tr><th>オプション</th><th>内容</th><th>例</th></tr>
+    <tr><td>大文字</td><td>アルファベット大文字</td><td>A-Z</td></tr>
+    <tr><td>小文字</td><td>アルファベット小文字</td><td>a-z</td></tr>
+    <tr><td>数字</td><td>数字</td><td>0-9</td></tr>
+    <tr><td>記号</td><td>特殊文字</td><td>!@#$%</td></tr>
+  </table>
+  <p>※ 最低1種類は常に選択されます。</p>
+  <p><strong>紛らわしい文字を除外</strong>：チェックを入れると、見分けにくい文字（I, l, 1, O, 0, o）を除外します。</p>
+
+  <h3>パスワード強度メーター</h3>
+  <table>
+    <tr><th>レベル</th><th>色</th><th>目安</th></tr>
+    <tr><td>非常に弱い</td><td>赤</td><td>短い、1種類のみ</td></tr>
+    <tr><td>弱い</td><td>オレンジ</td><td>短め、2種類</td></tr>
+    <tr><td>普通</td><td>黄</td><td>8文字以上、3種類</td></tr>
+    <tr><td>強い</td><td>緑</td><td>12文字以上、3〜4種類</td></tr>
+    <tr><td>非常に強い</td><td>濃い緑</td><td>16文字以上、4種類</td></tr>
+  </table>
+
+  <h3>生成履歴</h3>
+  <ul>
+    <li>最新10件のパスワードが表示されます。</li>
+    <li>各パスワードにカーソルを合わせるとコピーボタンが表示されます。</li>
+    <li>「クリア」で履歴を全削除できます。</li>
+    <li>履歴はページを閉じるとリセットされます（保存されません）。</li>
+  </ul>
+
+  <h3>ダークモード</h3>
+  <p>画面右上の丸いボタンで切り替えできます。初回アクセス時はお使いの端末のシステム設定に自動追従します。手動で切り替えた場合、次回以降もその設定が記憶されます。</p>
+
+  <div class="disclaimer">
+    <h3>免責事項</h3>
+    <ul>
+      <li>本アプリは無保証で提供されます。利用によって生じた損害について、開発者は一切の責任を負いません。</li>
+      <li>生成されたパスワードはお使いのブラウザ内でのみ処理され、外部サーバーには送信されません。</li>
+      <li>生成したパスワードはご自身で安全に管理してください。本アプリにはパスワードの保存機能はありません。</li>
+      <li>推奨ブラウザ：Google Chrome / Microsoft Edge / Safari / Firefox の最新版</li>
+      <li>アプリの仕様は予告なく変更される場合があります。</li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="footer">
+  &copy; OFFICENN
+</div>
+
+</body>
+</html>
